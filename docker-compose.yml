@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  cloudmart-app:
+    build: .
+    container_name: cloudmart_web_service
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - CLOUD_REGION=ap-south-1
+      - CLOUD_ENV=production
+    restart: always
+    networks:
+      - cloudmart-net
+
+networks:
+  cloudmart-net:
+    driver: bridge

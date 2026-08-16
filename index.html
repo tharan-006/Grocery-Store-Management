@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudMart - Modern Cloud-Enabled Grocery Store Management System with AWS S3 image storage and Cloud DB sync.">
+  <title>CloudMart | Cloud Grocery Storefront</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">🛒</div>
+      <div>
+        <span class="brand-name">CloudMart</span>
+        <span class="brand-badge">Cloud v2.4</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active">🛍️ Storefront</a></li>
+      <li><a href="admin.html" class="nav-link">📊 Inventory Admin</a></li>
+      <li><a href="analytics.html" class="nav-link">📈 Cloud Analytics</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="cloud-status-pill">
+        <span class="cloud-dot"></span>
+        <span>AWS ap-south-1 (Online)</span>
+      </div>
+
+      <button id="cart-toggle-btn" class="btn btn-primary" style="position: relative;">
+        <span>🛒 Cart</span>
+        <span id="cart-count-badge" style="display: none; background: #ef4444; color: white; border-radius: 99px; padding: 2px 7px; font-size: 0.75rem; font-weight: bold; margin-left: 4px;">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Storefront Content -->
+  <main class="store-container">
+    
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span>⚡ Cloud-Synced Grocery Network</span>
+        </div>
+        <h1 class="hero-title">Fresh Groceries Delivered at <span>Cloud Speed</span></h1>
+        <p class="hero-subtitle">Farm-fresh produce, dairy, bakery, and daily essentials backed by ultra-reliable distributed cloud storage.</p>
+        
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Organic & Fresh</span>
+          </div>
+          <div class="stat-item">
+            <span id="hero-latency" class="stat-value">24ms</span>
+            <span class="stat-label">Cloud DB Latency</span>
+          </div>
+          <div class="stat-item">
+            <span id="hero-stock-count" class="stat-value">150+ Units</span>
+            <span class="stat-label">Real-time Stock</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cloud-visual">
+        <div class="cloud-pulse-icon">☁️</div>
+        <h3 style="font-size: 1.1rem; text-align: center;">AWS S3 & RDS Cluster</h3>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; margin-top: 0.25rem;">Multi-AZ Live Data Replication</p>
+        <span class="cloud-telemetry-badge">PROMO: "CLOUD10" (10% Off)</span>
+      </div>
+    </section>
+
+    <!-- Controls Panel (Search, Filter, Sort, Categories) -->
+    <section class="controls-panel">
+      <div class="search-filter-row">
+        <div class="search-box-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search fresh vegetables, fruits, dairy, bakery...">
+        </div>
+
+        <select id="sort-select" class="filter-select">
+          <option value="featured">✨ Featured Items</option>
+          <option value="price-low">💵 Price: Low to High</option>
+          <option value="price-high">💎 Price: High to Low</option>
+          <option value="name">🔤 Alphabetical (A-Z)</option>
+        </select>
+      </div>
+
+      <!-- Category Chips -->
+      <div class="category-chips">
+        <button class="chip active" data-category="all">🛒 All Products</button>
+        <button class="chip" data-category="Produce">🥦 Fresh Produce</button>
+        <button class="chip" data-category="Dairy">🥛 Dairy & Eggs</button>
+        <button class="chip" data-category="Bakery">🍞 Bakery & Bread</button>
+        <button class="chip" data-category="Beverages">🧃 Drinks & Juices</button>
+        <button class="chip" data-category="Snacks">🥜 Healthy Snacks</button>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="products-grid" class="products-grid">
+      <!-- Dynamic Products injected by store.js -->
+    </section>
+
+  </main>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-overlay" class="cart-drawer-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2 style="font-size: 1.3rem;">🛒 Shopping Cart</h2>
+      <button id="cart-close-btn" class="modal-close">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="cart-items-list">
+      <!-- Cart items loaded dynamically -->
+    </div>
+
+    <div class="cart-footer">
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+        <input type="text" id="promo-input" class="form-control" placeholder="Promo code (e.g. CLOUD10)" style="text-transform: uppercase;">
+        <button id="apply-promo-btn" class="btn btn-secondary" style="white-space: nowrap;">Apply</button>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Cloud Promo Discount</span>
+        <span id="cart-discount" style="color: #34d399;">-$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Estimated Cloud Tax (5%)</span>
+        <span id="cart-tax">$0.00</span>
+      </div>
+
+      <div class="cart-total-row">
+        <span>Estimated Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+
+      <button id="checkout-btn" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem;">
+        ⚡ Proceed to Cloud Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2>🛍️ Complete Your Order</h2>
+        <button id="checkout-close-btn" class="modal-close">✕</button>
+      </div>
+
+      <div id="checkout-order-summary"></div>
+
+      <form id="checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-email">Email Address *</label>
+            <input type="email" id="cust-email" class="form-control" placeholder="john@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cust-address">Delivery Address *</label>
+          <input type="text" id="cust-address" class="form-control" placeholder="123 Cloud Parkway, Sector 4" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Payment Method (Simulated Cloud Gateway)</label>
+          <div style="padding: 0.75rem; background: var(--bg-card); border-radius: var(--radius-sm); font-size: 0.85rem; color: #a7f3d0; border: 1px solid var(--border-color);">
+            💳 Cloud Auto-Pay / Cash on Delivery Active
+          </div>
+        </div>
+
+        <button type="submit" id="place-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          🚀 Confirm & Dispatch Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="success-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <div id="order-success-details"></div>
+      <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="closeModal('success-modal')">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-cloud-badge">
+      <span>☁️</span> Powered by Cloud Distributed Architecture • Engineering Mini-Project
+    </div>
+    <p>© 2026 CloudMart Management System. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cloud-service.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>
